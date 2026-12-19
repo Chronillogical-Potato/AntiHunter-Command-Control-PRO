@@ -80,7 +80,6 @@ export interface CommandDefinition {
   name: string;
   group: CommandGroup;
   description: string;
-  info?: Array<{ term: string; detail: string }>;
   defaultTarget?: string;
   parameters: CommandParameter[];
   allowForever?: boolean;
@@ -586,14 +585,6 @@ export const MESH_COMMANDS: CommandDefinition[] = [
     group: 'Triangulation',
     description:
       'Optional. Tunes the RF preset from a fixed AP or beacon at a known distance. Node must be idle.',
-    info: [
-      { term: 'When', detail: 'Rarely. The RF environment preset is right for most nodes.' },
-      { term: 'Changes', detail: "This node's 1 m signal level. The preset's falloff stays." },
-      { term: 'Reference', detail: 'AP BSSID or beacon with a fixed MAC. Phones do not work.' },
-      { term: 'Before', detail: 'Stop scans and triangulation, or the node replies BUSY.' },
-      { term: 'Runs', detail: '30 s. Needs 10 readings, or it reports FAILED.' },
-      { term: 'Undo', detail: 'CALIBRATE_RESET returns to the preset.' },
-    ],
     defaultTarget: '@NODE_22',
     parameters: [
       {
