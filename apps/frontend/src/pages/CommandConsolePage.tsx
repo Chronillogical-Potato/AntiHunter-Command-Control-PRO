@@ -511,6 +511,7 @@ export function CommandConsolePage() {
         'ERASE_CANCEL',
         'AUTOERASE_ENABLE',
         'AUTOERASE_DISABLE',
+        'CALIBRATE',
       ]),
     [],
   );
