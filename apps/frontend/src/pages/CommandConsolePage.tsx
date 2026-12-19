@@ -1,9 +1,10 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { FormEvent, Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import { apiClient } from '../api/client';
 import { CommandRequest, CommandResponse, SiteSummary } from '../api/types';
+import { InfoPop } from '../components/info-pop';
 import {
   COMMAND_GROUP_ORDER,
   CommandDefinition,
@@ -850,7 +851,21 @@ export function CommandConsolePage() {
 
           <div className="form-row">
             <div className="form-label">Description</div>
-            <p className="command-description">{selectedCommand.description}</p>
+            <div className="command-description">
+              <span>{selectedCommand.description}</span>
+              {selectedCommand.info?.length ? (
+                <InfoPop label={`About ${selectedCommand.name}`}>
+                  <dl>
+                    {selectedCommand.info.map((item) => (
+                      <Fragment key={item.term}>
+                        <dt>{item.term}</dt>
+                        <dd>{item.detail}</dd>
+                      </Fragment>
+                    ))}
+                  </dl>
+                </InfoPop>
+              ) : null}
+            </div>
           </div>
 
           <div className="form-row">
