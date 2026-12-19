@@ -255,14 +255,18 @@ function handleConfigRssi(params: string[]): string[] {
 }
 
 function handleCalibrate(params: string[]): string[] {
-  if (params.length !== 2) {
+  if (params.length !== 2 && params.length !== 7) {
     throw new BadRequestException('CALIBRATE expects a MAC address and a distance in meters.');
   }
-  const mac = params[0].trim().toUpperCase();
+  const mac = params
+    .slice(0, -1)
+    .map((p) => p.trim())
+    .join(':')
+    .toUpperCase();
   if (!MAC_PATTERN.test(mac)) {
     throw new BadRequestException(`Invalid MAC address: ${mac}`);
   }
-  const meters = Number(params[1].trim());
+  const meters = Number(params[params.length - 1].trim());
   if (!Number.isFinite(meters) || meters < 0.5 || meters > 100) {
     throw new BadRequestException('Calibration distance must be between 0.5 and 100 meters.');
   }

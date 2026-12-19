@@ -584,7 +584,7 @@ export const MESH_COMMANDS: CommandDefinition[] = [
     name: 'CALIBRATE',
     group: 'Triangulation',
     description:
-      'Calibrate this node against a Wi-Fi or Bluetooth device at a measured distance. The node listens for 30 seconds.',
+      'Optional. Most nodes never need this: the RF environment preset already sets distance estimates. CALIBRATE replaces the preset 1 m signal level for this node with one it measures from a fixed reference: a Wi-Fi access point or a Bluetooth beacon with a fixed MAC, set at a measured distance. The node must be idle (stop scans and triangulation first), listens for 30 seconds, and needs at least 10 readings. A Wi-Fi client such as a phone is not heard, and a device that changes its MAC cannot be used. CALIBRATE_RESET returns to the preset.',
     defaultTarget: '@NODE_22',
     parameters: [
       {
@@ -593,6 +593,7 @@ export const MESH_COMMANDS: CommandDefinition[] = [
         type: 'text',
         placeholder: 'AA:BB:CC:DD:EE:FF',
         required: true,
+        helper: 'MAC of a Wi-Fi access point (its BSSID) or a Bluetooth beacon the node can hear.',
       },
       {
         key: 'meters',
@@ -606,7 +607,6 @@ export const MESH_COMMANDS: CommandDefinition[] = [
         suffix: 'm',
       },
     ],
-    examples: [{ target: '@NODE_22', params: ['AA:BB:CC:DD:EE:FF', '5'] }],
   },
   {
     name: 'CALIBRATE_RESET',

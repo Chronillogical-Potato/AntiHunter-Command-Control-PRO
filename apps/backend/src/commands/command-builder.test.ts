@@ -137,6 +137,17 @@ check('CALIBRATE sends the MAC and distance', () => {
   );
 });
 
+check('CALIBRATE typed as one console line keeps the MAC whole', () => {
+  assert.equal(
+    buildCommandPayload({
+      target: '@AHC5',
+      name: 'CALIBRATE',
+      params: ['aa', 'bb', 'cc', 'dd', 'ee', 'ff', '5'],
+    }).line,
+    '@AHC5 CALIBRATE:AA:BB:CC:DD:EE:FF:5',
+  );
+});
+
 check('CALIBRATE rejects a tracer id and an out-of-range distance', () => {
   assert.throws(() =>
     buildCommandPayload({ target: '@AHC5', name: 'CALIBRATE', params: ['T-00A3', '5'] }),

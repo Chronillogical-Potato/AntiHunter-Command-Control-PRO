@@ -166,10 +166,17 @@ function parseCommandText(
   return { target: normalizeTarget(target), name: name.toUpperCase(), params: paramSegments };
 }
 
+function isFractionalStep(param: CommandParameter): boolean {
+  return param.step !== undefined && !Number.isInteger(param.step);
+}
+
 function normalizeParamValue(param: CommandParameter, raw: string): string {
   switch (param.type) {
     case 'duration':
     case 'number': {
+      if (raw.trim() === '') {
+        return '';
+      }
       const numeric = Number(raw.trim());
       if (!Number.isFinite(numeric)) {
         return '';
@@ -599,7 +606,9 @@ export function CommandConsolePage() {
       }
       if (value && (param.type === 'number' || param.type === 'duration')) {
         const parsed = Number(value);
-        if (!Number.isInteger(parsed)) {
+        if (!Number.isFinite(parsed)) {
+          errors[param.key] = 'Must be a number';
+        } else if (!isFractionalStep(param) && !Number.isInteger(parsed)) {
           errors[param.key] = 'Must be a whole number';
         } else if (param.min !== undefined && parsed < param.min) {
           errors[param.key] = `Minimum ${param.min}`;
@@ -935,7 +944,9 @@ export function CommandConsolePage() {
                             }
                             inputMode={
                               param.type === 'duration' || param.type === 'number'
-                                ? 'numeric'
+                                ? isFractionalStep(param)
+                                  ? 'decimal'
+                                  : 'numeric'
                                 : undefined
                             }
                             min={param.min}
