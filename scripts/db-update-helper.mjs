@@ -349,6 +349,14 @@ function databaseUrl() {
   return line ? line.split('=').slice(1).join('=').trim().replace(/^["']|["']$/g, '') : null;
 }
 
+function databaseHost() {
+  try {
+    return new URL(databaseUrl() ?? '').host || 'the DATABASE_URL host';
+  } catch {
+    return 'the DATABASE_URL host';
+  }
+}
+
 function backupDatabase() {
   const url = databaseUrl();
   if (!url) {
@@ -597,7 +605,14 @@ async function update() {
       }
     }
   } catch (error) {
-    console.error('\nDatabase update failed:', error.message);
+    if (error.code === 'ECONNREFUSED') {
+      console.error(
+        `\nDatabase update failed: PostgreSQL refused the connection at ${databaseHost()}. Start PostgreSQL, then run this again.`,
+      );
+      process.exitCode = 1;
+      return;
+    }
+    console.error('\nDatabase update failed:', error.message, error.code ? `(${error.code})` : '');
 
     if (error.stdout || error.stderr) {
       console.error('\nOutput:');
